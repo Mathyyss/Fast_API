@@ -1,26 +1,27 @@
 
-#Image de base avec python 
+# Image de base
 FROM python:3.12.3-slim
 
+# Répertoire de travail
 WORKDIR /app
 
-## installation de uv pour
-RUN pip install --no-cache-dir uv 
+# Installer uv
+RUN pip install --no-cache-dir uv
 
-## copie des fichiers de dépendances nécessairees
-COPY pyproject.toml uv.lock ./
+# Copier les fichiers de configuration
+COPY pyproject.toml uv.lock README.md ./
 
-#installation des dépendances vérouillées 
-RUN uv sync --frozen --no-dev  --no-install-project
+# Copier le code source
+COPY src/ ./src/
 
-#ajout de l'environnement virtuel au path 
+# Installer les dépendances et notre application
+RUN uv sync --frozen --no-dev
+
+# Ajouter l'environnement virtuel au PATH
 ENV PATH="/app/.venv/bin:$PATH"
 
-# copie du code de l'app
-COPY main.py .
-
-# documente le port utilisé par l'app
+# Port utilisé par l'API
 EXPOSE 8000
 
-# on démarre l'api 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Démarrer FastAPI
+CMD ["uvicorn", "fast_api.main:app", "--host", "0.0.0.0", "--port", "8000"]

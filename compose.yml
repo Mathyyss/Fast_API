@@ -1,0 +1,7 @@
+services:
+  api:
+    image: fast-api:v2
+    container_name: fast-api-container
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
