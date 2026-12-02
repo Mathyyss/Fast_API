@@ -8,7 +8,7 @@ name = "fast-api"
 version = "0.1.0"
 description = "DevOps Demo API"
 readme = "README.md"
-requires-python = "==3.12.3"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.141.1",
     "uvicorn[standard]>=0.53.0",
